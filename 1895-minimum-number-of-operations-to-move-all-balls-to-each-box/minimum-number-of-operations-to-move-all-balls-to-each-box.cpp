@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<int> minOperations(string boxes) {
-        vector<int> ans;
+        vector<int> ans(boxes.size(),0);
         
         for(int i=0;i<boxes.size();i++){
             int box = 0;
@@ -10,7 +10,7 @@ public:
                     box += abs(i-j);
                 }
             }
-            ans.push_back(box);
+            ans[i] += box;
 
         }
         return ans;
