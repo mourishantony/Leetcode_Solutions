@@ -7,7 +7,8 @@ public:
             store[nums[i]]++;
         }
         vector<int> ans;
-        int check = static_cast<int>(ceil(nums.size() / 3));
+        int check = nums.size() / 3;
+        cout<< check;
         for(const auto& [key , value] : store){
             if(value > check){
                 ans.push_back(key);
