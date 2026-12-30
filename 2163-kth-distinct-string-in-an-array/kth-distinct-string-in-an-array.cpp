@@ -1,19 +1,25 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        unordered_map<string,int> store;
-        store.reserve(arr.size());
+     unordered_map <string , int> mpp;
+        for(int i = 0; i < arr.size(); i++){
+                mpp[arr[i]]++;
+        }
 
-        for(const auto& i:arr){
-            store[i]++;
-        }
-        int a = 1;
-        for(const auto& i:arr){
-            if(store[i] == 1){
-                if(a==k) return i;
-                a++;
+        int p = 0;
+           
+        for(int i = 0 ; i <arr.size(); i++){
+            if(mpp[arr[i]] == 1){
+                p++;
             }
+
+            if(p == k)
+            return arr[i];
         }
+
+       
+
+        
         return "";
     }
 };
